@@ -1,0 +1,19 @@
+<!-- NO <html> / <body> wrappers here -->
+<div th:fragment="footer">
+  <footer>
+    <div class="footer-content">
+      <span>Upravljač Troškova</span>
+      <nav>
+        <a th:href="@{/}">Politika privatnosti</a>
+        <a th:href="@{/}">Uslovi korišćenja</a>
+        <a th:href="@{/}">Kontaktirajte nas</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>
+        &#169; <span th:text="${#dates.year(#dates.createNow())}">2025</span>
+        Upravljač Troškova - <i>Ivona Đekić</i>. All rights reserved.
+      </span>
+    </div>
+  </footer>
+</div>

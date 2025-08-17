@@ -1,0 +1,34 @@
+<th:block th:replace="~{layout :: layout(~{::content}, 'O nama', 'about')}">
+  <th:block th:fragment="content">
+      <h1>O nama</h1>
+
+      <p>
+        Dobrodošli u Upravljač troškova – vaše rešenje za jasno i jednostavno
+        upravljanje finansijama u realnom vremenu.
+      </p>
+
+      <h2>Naša priča</h2>
+      <p>
+        Ideja je proizašla iz potrebe za brzim i preglednim alatom za praćenje
+        troškova, planiranje budžeta i donošenje boljih odluka.
+      </p>
+
+      <h2>Zašto nas?</h2>
+      <ul>
+        <li>🚀 Jednostavan interfejs</li>
+        <li>📊 Praćenje transakcija i analize</li>
+        <li>🔒 Sigurnost podataka</li>
+        <li>📱 Radi sjajno i na telefonu</li>
+      </ul>
+
+      <p><strong>Vaša finansijska sloboda počinje ovde.</strong></p>
+
+      <a
+        th:href="@{/transactions}"
+        class="btn"
+        style="width: 220px; text-align: center"
+      >
+        Upravljaj transakcijama
+      </a>
+  </th:block>
+</th:block>

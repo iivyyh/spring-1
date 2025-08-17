@@ -1,0 +1,60 @@
+<div th:fragment="header(active)">
+  <header>
+    <div class="logo" th:onclick="'location.href=\'' + @{/} + '\';'">
+      <img th:src="@{/icons/money-transactions-icon.svg}"
+           alt="Upravljač Troškova Logo Icon" width="50"/>
+      <span style="margin-left:10px; font-size:1.5rem; font-weight:bold; letter-spacing: normal;">
+        Upravljač Troškova
+      </span>
+    </div>
+
+    <nav>
+      <a th:href="@{/}" th:classappend="${active}=='home' ? ' active'">Početna</a>
+      <a th:href="@{/about}" th:classappend="${active}=='about' ? ' active'">O nama</a>
+
+      <span th:if="${session.currentUser != null}">
+        <a th:href="@{/transactions}" th:classappend="${active}=='transactions' ? ' active'">
+          Transakcije
+        </a>
+
+        <a th:if="${session.currentUser.role != null and session.currentUser.role.name() == 'Admin'}"
+           th:href="@{/accounts}" th:classappend="${active}=='accounts' ? ' active'">
+          Nalozi
+        </a>
+
+        <!-- My account -->
+        <a th:href="@{/my-account}" th:classappend="${active}=='myAccount' ? ' active'">
+          <span class="user-info">
+            <span th:if="${session.currentUser.role != null and session.currentUser.role.name() == 'Admin'}">
+              <span class="tooltip-down">
+                <img th:src="@{/icons/star.svg}" alt="Admin Star Icon" width="17"/>
+                <span class="tooltiptext">Administrator</span>
+              </span>
+              <span th:text="${session.currentUser.name}">Korisnik</span>
+            </span>
+            <span th:if="${session.currentUser.role == null or session.currentUser.role.name() != 'Admin'}">
+              <img th:src="@{/icons/user.svg}" alt="User Profile Icon" width="15"/>
+              <span th:text="${session.currentUser.name}">Korisnik</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- Logout via POST but same visual as before -->
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+          <a href="#" class="no"
+             onclick="if(confirm('Da li želite da se izlogujete?')) { this.closest('form').submit(); } return false;">
+            <span class="user-info">
+              <span>Odjava</span>
+              <img th:src="@{/icons/logout.svg}" alt="Logout Exit Icon" width="15"/>
+            </span>
+          </a>
+        </form>
+      </span>
+
+      <div th:if="${session.currentUser == null}" style="display:flex;">
+        <a th:href="@{/login}" th:classappend="${active}=='login' ? ' active'">Prijava</a>
+        <a th:href="@{/register}" th:classappend="${active}=='register' ? ' active'">Registracija</a>
+      </div>
+    </nav>
+  </header>
+</div>

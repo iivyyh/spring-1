@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="sr"
+      th:fragment="layout(content, title='Upravljač Troškova', active='')">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${title}">Upravljač Troškova</title>
+  <!-- correct path to your CSS -->
+  <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+  <!-- pass active into header -->
+  <header th:replace="~{fragments/header :: header(${active})}"></header>
+
+  <main>
+    <div class="container" th:insert="${content}"></div>
+  </main>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
