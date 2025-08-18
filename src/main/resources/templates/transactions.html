@@ -1,0 +1,191 @@
+<th:block
+  th:replace="~{layout :: layout(~{::content}, 'Transakcije', 'transactions')}"
+>
+  <th:block th:fragment="content">
+    <!-- Balance -->
+    <h4>Tvoje stanje</h4>
+    <h1 th:text="'€' + ${#numbers.formatDecimal(total,1,'COMMA',2,'POINT')}">
+      €0.00
+    </h1>
+
+    <!-- Income / Expenses -->
+    <div class="inc-exp-container" style="margin-top: 15px">
+      <div>
+        <h4>Prihod</h4>
+        <p
+          class="money plus"
+          th:text="'€' + ${#numbers.formatDecimal(income,1,'COMMA',2,'POINT')}"
+        >
+          €0.00
+        </p>
+      </div>
+      <div>
+        <h4>Trošak</h4>
+        <p
+          class="money minus"
+          th:text="'€' + ${#numbers.formatDecimal(expense,1,'COMMA',2,'POINT')}"
+        >
+          €0.00
+        </p>
+      </div>
+    </div>
+
+    <div
+      th:if="${error}"
+      style="color: #d32f2f; margin: 10px 0"
+      th:text="${error}"
+    ></div>
+
+    <!-- Add/Edit form -->
+    <h3 th:text="${edit} ? 'Izmeni transakciju' : 'Kreiraj transakciju'">
+      Kreiraj transakciju
+    </h3>
+    <form
+      th:action="${edit} ? @{'/transactions/' + ${form.id} + '/edit'} : @{/transactions}"
+      method="post"
+    >
+      <div class="form-control">
+        <label>Opis</label>
+        <input
+          type="text"
+          name="text"
+          placeholder="Unesi opis..."
+          th:value="${form.text}"
+        />
+      </div>
+
+      <div class="form-control">
+        <label>Iznos <br />(negativno za troškove, pozitivno za prihode)</label>
+        <input
+          type="number"
+          step="0.01"
+          name="amount"
+          placeholder="Unesi iznos..."
+          th:value="${form.amount}"
+        />
+      </div>
+
+      <div class="form-control">
+        <label>Kategorija</label>
+        <select name="categoryId">
+          <option
+            value=""
+            th:selected="${form.categoryId} == null or ${form.categoryId} == ''"
+          >
+            Izaberi kategoriju
+          </option>
+          <option
+            th:each="c : ${categories}"
+            th:value="${c.id}"
+            th:text="${c.name}"
+            th:selected="${form.categoryId} == ${c.id}"
+          ></option>
+        </select>
+      </div>
+
+      <div class="form-control">
+        <label
+          >Oznake (tagovi)
+          <small style="color: #777; font-weight: normal"
+            >(npr. #hrana #prevoz)</small
+          >
+        </label>
+        <input
+          type="text"
+          name="tags"
+          placeholder="#hrana #prevoz"
+          th:value="${form.tags}"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="btn"
+        th:text="${edit} ? 'Ažuriraj transakciju' : 'Dodaj transakciju'"
+      >
+        Sačuvaj
+      </button>
+      <a
+        th:if="${edit}"
+        class="btn cancel"
+        th:href="@{/transactions}"
+        style="text-align: center"
+        >Poništi</a
+      >
+    </form>
+
+    <!-- List -->
+    <h3 style="margin-top: 30px">Spisak</h3>
+    <ul class="list" style="margin-top: 10px">
+      <li
+        th:each="tx : ${list}"
+        class="list-item"
+        th:classappend="${tx.amount} >= 0 ? ' plus' : ' minus'"
+        style="cursor: pointer; position: relative"
+      >
+        <!-- CLICK TARGET (like Accounts) -->
+        <a
+          th:href="@{'/transactions/' + ${tx.id}}"
+          style="
+            text-decoration: none;
+            color: inherit;
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div>
+            <strong th:text="${tx.text}">Opis</strong>
+            <span
+              class="category"
+              style="margin-left: 7px; color: #888"
+              th:text="${catNames[tx.categoryId]} ?: '—'"
+              >Kategorija</span
+            >
+            <!-- tag chips -->
+            <!-- TEMP: show raw ids to verify -->
+            <span
+              th:if="${tx.tagIds != null and !#lists.isEmpty(tx.tagIds)}"
+              style="margin-left: 8px"
+            >
+              <span
+                th:each="tid : ${tx.tagIds}"
+                class="tag-chip"
+                th:text="${'#' + tid}"
+                >#tag</span
+              >
+            </span>
+          </div>
+          <div>
+            <span
+              th:text="'€' + ${#numbers.formatDecimal(tx.amount,1,'COMMA',2,'POINT')}"
+              th:class="${tx.amount} >= 0 ? 'income' : 'expense'"
+              >€0.00</span
+            >
+          </div>
+        </a>
+
+        <!-- Delete (stays a separate hit target) -->
+        <form
+          th:action="@{'/transactions/' + ${tx.id} + '/delete'}"
+          method="post"
+          style="
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translate(-100%, -50%);
+          "
+        >
+          <button type="submit" class="delete-btn" title="Obriši">
+            &times;
+          </button>
+        </form>
+
+        <!-- Optional pencil stays too -->
+        <!-- <a th:href="@{'/transactions/' + ${tx.id} + '/edit'}"
+       class="update-btn" title="Ažuriraj">✎</a> -->
+      </li>
+    </ul>
+  </th:block>
+</th:block>

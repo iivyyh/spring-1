@@ -1,0 +1,31 @@
+<th:block th:replace="~{layout :: layout(~{::content}, 'Registracija', 'register')}">
+  <th:block th:fragment="content">
+        <h3>Registrujte se</h3>
+        <form method="post" th:action="@{/register}" th:object="${form}">
+          <div class="form-control">
+            <label>Email adresa</label>
+            <input type="email" th:field="*{email}" placeholder="Unesite email adresu..." required />
+            <small style="color:#d32f2f" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+          </div>
+
+          <div class="form-control">
+            <label>Ime</label>
+            <input type="text" th:field="*{name}" placeholder="Unesite ime..." required />
+            <small style="color:#d32f2f" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+          </div>
+
+          <div class="form-control">
+            <label>Lozinka</label>
+            <input type="password" th:field="*{password}" placeholder="Unesite lozinku..." required />
+            <small style="color:#d32f2f" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+          </div>
+
+          <button type="submit" class="btn">Registrujte se</button>
+
+          <p class="form-link">
+            Već imate nalog?
+            <a th:href="@{/login}" class="link">Prijavite se ovde</a>
+          </p>
+        </form>
+    </th:block>
+  </th:block>

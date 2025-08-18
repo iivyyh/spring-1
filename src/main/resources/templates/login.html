@@ -1,0 +1,23 @@
+<th:block th:replace="~{layout :: layout(~{::content}, 'Prijava', 'login')}">
+  <th:block th:fragment="content">
+    <h3>Prijavite se</h3>
+    <form method="post" th:action="@{/login}">
+      <div class="form-control">
+        <label>Email adresa</label>
+        <input type="email" name="email" placeholder="Unesite email adresu..." required />
+      </div>
+      <div class="form-control">
+        <label>Lozinka</label>
+        <input type="password" name="password" placeholder="Unesite lozinku..." required />
+      </div>
+      <button type="submit" class="btn">Prijavi se</button>
+
+      <p class="form-link">
+        Nemate nalog?
+        <a th:href="@{/register}" class="link">Registrujte se ovde</a>
+      </p>
+
+      <p th:if="${error}" style="color:#d32f2f" th:text="${error}"></p>
+    </form>
+  </th:block>
+</th:block>

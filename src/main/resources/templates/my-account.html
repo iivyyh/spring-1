@@ -1,0 +1,31 @@
+<th:block th:replace="~{layout :: layout(~{::content}, 'Moj nalog', 'myAccount')}">
+  <th:block th:fragment="content">
+      <h2>Ažuriraj svoj nalog</h2>
+
+      <form method="post" th:object="${form}">
+        <!-- ✅ hidden id so POST knows which user to update -->
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="form-control">
+          <label>Ime</label>
+          <input type="text" th:field="*{name}" placeholder="Unesi svoje ime..." />
+          <small style="color:#d32f2f" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+        </div>
+
+        <div class="form-control">
+          <label>Email adresa</label>
+          <!-- visible but not editable -->
+          <input type="email" th:field="*{email}" disabled readonly />
+        </div>
+
+        <div class="form-control">
+          <label>Lozinka <small style="color:#777; font-weight:normal">(ostavi prazno za nepromenu)</small></label>
+          <input type="password" th:field="*{password}" placeholder="Unesi lozinku..." />
+        </div>
+
+        <button type="submit" class="btn">Ažuriraj</button>
+
+        <p th:if="${success}" style="color:#2e7d32" th:text="${success}"></p>
+      </form>
+    </th:block>
+  </th:block>

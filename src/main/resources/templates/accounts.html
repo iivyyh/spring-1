@@ -1,0 +1,126 @@
+<th:block th:replace="~{layout :: layout(~{::content}, 'Nalozi', 'accounts')}">
+  <th:block th:fragment="content">
+      <h2>Nalozi</h2>
+
+      <!-- List -->
+      <ul class="list">
+        <div th:each="acc : ${accounts}">
+          <li class="list-item" style="cursor: pointer; position: relative">
+            <!-- click selects for edit -->
+            <a
+              th:href="@{'/accounts/' + ${acc.id}}"
+              style="text-decoration: none; color: inherit; flex: 1"
+            >
+              <span>
+                <span th:text="${acc.name}">Ime</span>
+                (<span th:text="${acc.email}">email@example.com</span>)
+              </span>
+              <!-- old (breaks if acc.role is null) -->
+              <!-- th:if="${acc.role == T(com.pv.expense.model.Role).Admin}" -->
+
+              <!-- new: null-safe -->
+              <span
+                class="category tooltip"
+                th:if="${acc.role != null and acc.role.name() == 'Admin'}"
+              >
+                <img src="/icons/star.svg" alt="Admin Star Icon" width="15" />
+                <span class="tooltiptext">Administrator</span>
+              </span>
+            </a>
+
+            <!-- Delete -->
+            <form
+              th:action="@{'/accounts/' + ${acc.id} + '/delete'}"
+              method="post"
+              style="
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translate(-100%, -50%);
+              "
+            >
+              <button type="submit" class="delete-btn" title="Obriši">
+                &times;
+              </button>
+            </form>
+          </li>
+        </div>
+      </ul>
+
+      <h3 th:text="${editMode} ? 'Ažuriraj nalog' : 'Kreiraj novi nalog'">
+        Kreiraj novi nalog
+      </h3>
+
+      <form
+        th:action="${editMode} ? @{'/accounts/' + ${form.id}} : @{/accounts}"
+        th:object="${form}"
+        method="post"
+      >
+        <div class="form-control">
+          <label>Email adresa</label>
+          <!-- email is editable BOTH on create and edit -->
+          <input
+            type="email"
+            th:field="*{email}"
+            placeholder="Unesi email adresu..."
+          />
+          <small
+            style="color: #d32f2f"
+            th:if="${#fields.hasErrors('email')}"
+            th:errors="*{email}"
+          ></small>
+        </div>
+
+        <div class="form-control">
+          <label>Ime</label>
+          <input type="text" th:field="*{name}" placeholder="Unesi ime..." />
+          <small
+            style="color: #d32f2f"
+            th:if="${#fields.hasErrors('name')}"
+            th:errors="*{name}"
+          ></small>
+        </div>
+
+        <div class="form-control">
+          <label
+            >Lozinka
+            <small th:if="${editMode}" style="color: #777; font-weight: normal">
+              (ostavite prazno da zadržite staru)
+            </small>
+          </label>
+          <input
+            type="password"
+            th:field="*{password}"
+            placeholder="Unesi lozinku..."
+          />
+          <small
+            style="color: #d32f2f"
+            th:if="${#fields.hasErrors('password')}"
+            th:errors="*{password}"
+          ></small>
+        </div>
+
+        <div class="form-control">
+          <label>Uloga</label>
+          <select th:field="*{role}">
+            <option
+              th:each="r : ${roles}"
+              th:value="${r}"
+              th:text="${r}"
+            ></option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="btn"
+          th:text="${editMode} ? 'Ažuriraj nalog' : 'Kreiraj nalog'"
+        >
+          Sačuvaj
+        </button>
+        <a th:if="${editMode}" class="btn cancel" th:href="@{/accounts}"
+          >Poništi</a
+        >
+      </form>
+    </th:block>
+  </th:block>

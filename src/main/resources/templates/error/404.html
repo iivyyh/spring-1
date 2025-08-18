@@ -1,0 +1,15 @@
+<th:block
+  th:replace="~{layout :: layout(~{::content}, '404 - Nije pronađeno', '')}"
+>
+  <th:block th:fragment="content">
+    <h1 style="font-size: 2.2rem">404 - Stranica nije pronađena</h1>
+
+    <div style="font-size: 3rem; margin: 20px 0">😢 🤔 🚀</div>
+
+    <p style="font-size: 1.1rem; margin-bottom: 20px">
+      Izgleda da stranica ne postoji. Vratite se na početnu.
+    </p>
+
+    <a th:href="@{/}" class="btn" style="text-decoration: none; width: fit-content;">Povratak na početnu </a>
+  </th:block>
+</th:block>
